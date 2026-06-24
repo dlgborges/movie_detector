@@ -6,3 +6,5 @@ numpy #==1.26.4
 absl-py #==1.4.0
 protobuf #==4.25.3
 kagglehub #==0.3.3
+pkg_resources
+python==3.12.3
