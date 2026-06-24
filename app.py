@@ -27,6 +27,10 @@ if st.button("Buscar"):
         top_indices = tf.argsort(similarities, direction='DESCENDING').numpy()[:3]
         scores = similarities.numpy()[top_indices]
 
+        # Dentro do app.py, antes do if:
+        st.write(f"Top 3 scores: {scores}") # Isso vai te mostrar se o Matrix está aparecendo com score baixo
+        st.write(f"Top 3 títulos: {df.iloc[top_indices]['title'].tolist()}")
+
         if scores[0] > 0.4:
             st.write("### O filme mais provável é:")
             st.success(f"**{df.iloc[top_indices[0]]['title']}**")

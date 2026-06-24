@@ -16,7 +16,12 @@ model = hub.load("https://tfhub.dev/google/universal-sentence-encoder/4")
 
 # 4. Gera os vetores (Embeddings)
 print("Gerando vetores (isso pode demorar)...")
-embeddings = model(df['overview'].tolist()).numpy()
+# No prepare_data.py, transforme os dados antes de gerar os embeddings:
+df['search_text'] = df['title'] + " " + df['overview'] 
+# E gere os embeddings usando essa nova coluna mais rica:
+embeddings = model(df['search_text'].tolist()).numpy()
+
+#embeddings = model(df['overview'].tolist()).numpy()
 
 # 5. Salva para usar no app
 np.save('movie_embeddings.npy', embeddings)
